@@ -1,0 +1,25 @@
+[package]
+name = "tinydbg-cli"
+description = "Scriptable x86-64 Linux user-space debugger CLI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "tinydbg"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+rustyline.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+assert_cmd.workspace = true
+predicates.workspace = true
+tempfile.workspace = true
+
+[build-dependencies]

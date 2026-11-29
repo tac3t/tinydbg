@@ -1,0 +1,76 @@
+name: Bug report
+description: Report a reproducible debugger, build, or CLI bug
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include target memory contents, core dumps, credentials, or
+        proprietary binaries. Security issues should use private vulnerability
+        reporting (see SECURITY.md), not this form.
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: tinydbg version or commit hash
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Linux distribution, kernel, x86-64 CPU, compiler, Rust version, Yama ptrace_scope
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - core / ptrace / cleanup
+        - breakpoints or stepping
+        - memory, maps, symbols, disassembly
+        - CLI / batch / REPL
+        - build / packaging / CI
+        - documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal reproducer
+      description: Commands, `-ex` script, and a tiny synthetic target if possible
+      placeholder: |
+        tinydbg --batch -ex 'b main' -ex c run -- ./fixture
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include exit code and escaped text output; do not paste target memory
+    validations:
+      required: true
+  - type: textarea
+    id: cleanup
+    attributes:
+      label: Target cleanup state
+      description: Was the target stopped, zombie, orphaned, or left patched?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I am authorized to debug the target.
+          required: true
+        - label: I did not run tinydbg as root or bypass ptrace security policy.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true

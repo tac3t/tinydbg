@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a debugger or CLI capability
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check README.md and docs/ for milestone scope first. v0.1 intentionally
+        excludes PIE load bias, DWARF line info, backtraces, hardware
+        watchpoints, multi-thread tracing, Ctrl-C interrupt, TUI, and network
+        features; those belong to later milestones or non-goals.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What debugging workflow is difficult or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Command/ABI/event shape, output expectations, and edge cases
+    validations:
+      required: true
+  - type: input
+    id: milestone
+    attributes:
+      label: Milestone
+      description: v0.2, v0.3, stretch, or unsure
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This is not a request for stealth, injection, anti-cheat bypass, root-only operation, or Yama bypass.
+          required: true
+        - label: This does not require kernel/hypervisor support.
+          required: true

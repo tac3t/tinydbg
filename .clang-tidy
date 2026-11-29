@@ -1,0 +1,12 @@
+Checks: >
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -modernize-use-nodiscard,
+  -performance-no-int-to-ptr
+WarningsAsErrors: ''
+HeaderFilterRegex: 'core/(src|include)/.*'
+FormatStyle: file
